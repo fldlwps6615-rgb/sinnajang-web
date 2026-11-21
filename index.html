@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新拿场主题游通票 · 신나장 테마 투어 패스</title>
+<meta name="description" content="仁川港邮轮停靠 · 6小时主题游 · 新拿场主题游通票">
+<style>
+:root{
+  --navy:#0A1328; --ink:#141B2D; --gold:#E8C27A; --cream:#FBF4E6;
+  --font: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+html:lang(ko){--font:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}
+html:lang(ko) body{word-break:keep-all}
+html:lang(en){--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:#fff;font-family:var(--font);-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+button{cursor:pointer}
+#app{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+
+/* ---------- background ---------- */
+.bg{position:absolute;inset:0;overflow:hidden}
+.bg picture,.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg img{transform-origin:55% 45%;transition:transform 1.4s var(--ease),filter 1.2s var(--ease)}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,32,.6) 0%,rgba(8,14,32,.22) 30%,rgba(8,14,32,.28) 50%,rgba(8,14,32,.88) 100%);transition:background 1s}
+.hero h1,.hero .kicker,.sind,.heroSub{text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.heroSub{margin:-4px 0 2px;font-size:clamp(15px,1.5vw,19px);line-height:1.5;color:rgba(255,255,255,.94)}
+/* page-1 slideshow: 5 scenes, 5s each */
+.slides{position:absolute;inset:0;transform-origin:55% 45%;transition:transform 1.4s var(--ease),filter 1.2s var(--ease),opacity .9s .45s}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1;z-index:1}
+.slide.on img{animation:kb 6.6s linear forwards}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.13)}}
+#app.s2 .slides,#app.s3 .slides{transform:scale(1.5) translateY(-4%);filter:blur(16px) brightness(.4);opacity:0}
+.sind{display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.9)}
+.sind .bar{position:relative;width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;border:0;padding:0}
+.sind .bar i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.sind .bar.done i{transform:scaleX(1)}
+.sind .bar.on i{animation:fill 5s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.sind .lab{margin-left:8px;transition:opacity .4s}
+/* theme scenes behind the tickets */
+.tbg{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease)}
+.tbg img{filter:blur(2px) brightness(.5) saturate(1.05);transform:scale(1.16);transition:transform 8s cubic-bezier(.1,.6,.3,1)}
+#app:not(.s1) .tbg.on{opacity:1}
+#app:not(.s1) .tbg.on img{transform:scale(1.02)}
+.tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(8,14,32,.55) 100%);opacity:0;transition:opacity 1s}
+#app:not(.s1) .tint{opacity:1}
+#app.s2 .scrim,#app.s3 .scrim{background:rgba(8,14,32,.25)}
+
+/* light streak transition */
+.streak{position:absolute;left:-40%;top:52%;width:40%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),#fff,transparent);box-shadow:0 0 24px 6px rgba(232,194,122,.55);opacity:0;pointer-events:none;z-index:5}
+#app.going .streak{animation:streak 1s var(--ease) forwards}
+@keyframes streak{0%{left:-40%;opacity:0}20%{opacity:1}100%{left:120%;opacity:0}}
+
+/* ---------- header ---------- */
+header{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px)}
+.brand{font-size:clamp(17px,1.6vw,22px);font-weight:700;letter-spacing:.08em}
+.wm{font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.85);text-align:right}
+.back{display:none;align-items:center;gap:4px;height:44px;padding:0 8px;color:#fff;background:none;border:0;font-size:15px}
+#app.s2 .back{display:flex}
+#app.s2 .brand-wrap{display:none}
+
+/* ---------- step 1 ---------- */
+.step{position:absolute;inset:0;padding-top:88px;z-index:3}
+#s1{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;padding:88px clamp(14px,4vw,56px) clamp(18px,4vw,56px);transition:opacity .5s,transform .6s var(--ease)}
+#app:not(.s1) #s1{opacity:0;transform:translateY(40px);pointer-events:none}
+.hero{flex:999 1 520px;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+.kicker{font-size:12px;letter-spacing:.26em;color:var(--gold)}
+h1{margin:0;font-weight:300;font-size:clamp(42px,6.2vw,88px);line-height:1.08;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.42);font-size:14px;backdrop-filter:blur(4px)}
+.glass{background:rgba(10,18,40,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);border-radius:26px}
+form.glass{flex:1 1 360px;max-width:420px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.fhead{display:flex;justify-content:space-between;align-items:baseline}
+.fhead b{font-size:19px;font-weight:500}.fhead span{font-size:12px;color:rgba(255,255,255,.75)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;color:rgba(255,255,255,.85)}
+.field input{height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font-size:16px;outline:none;transition:border-color .2s,background .2s}
+.field input::placeholder{color:rgba(255,255,255,.6)}
+.field input:focus{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.field.err input{border-color:#FF9B7A;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cta{height:56px;border-radius:16px;border:0;background:#fff;color:var(--navy);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.note{font-size:12px;color:rgba(255,255,255,.75);text-align:center}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+.langs button{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:transparent;color:rgba(255,255,255,.85);font-size:14px;transition:background .2s,border-color .2s}
+.langs button:hover{border-color:rgba(255,255,255,.6)}
+.langs button[aria-pressed="true"]{background:rgba(255,255,255,.18);border-color:#fff;color:#fff;font-weight:700}
+
+/* ---------- step 2 ---------- */
+#s2{top:88px;padding-top:0;display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:smooth;opacity:0;pointer-events:none;transition:opacity .6s .35s}
+#s2 .s2first{height:calc(100vh - 88px - 104px);height:calc(100svh - 88px - 104px);min-height:540px;display:flex;flex-direction:column}
+.hint{align-self:center;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 16px 8px;border:0;background:none;color:rgba(255,255,255,.88);font-size:13px;min-height:44px}
+.hint svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.detail{max-width:1080px;margin:0 auto;padding:8px 14px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;transition:opacity .3s,transform .3s}
+.detail.swap{opacity:0;transform:translateY(10px)}
+.dcard{padding:22px;border-radius:22px;min-width:0}
+.wide{grid-column:1/-1}
+.dcard h4{margin:0 0 14px;font-size:15px;font-weight:500;color:var(--gold)}
+.dtag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--c1);font-size:12px;font-weight:700;letter-spacing:.04em}
+.intro h3{margin:12px 0 8px;font-weight:300;font-size:clamp(24px,3vw,34px);line-height:1.25}
+.intro p{margin:0;font-size:15px;line-height:1.75;color:rgba(255,255,255,.88);max-width:68ch}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:12px;padding-bottom:18px}
+.tl li:last-child{padding-bottom:0}
+.tl li:not(:last-child):before{content:"";position:absolute;left:16px;top:34px;bottom:2px;border-left:2px dashed rgba(255,255,255,.3)}
+.tl .n{width:34px;height:34px;border-radius:50%;background:var(--c1);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.tl .when{font-size:12px;color:var(--gold)}
+.tl b{display:block;font-size:16px;font-weight:500;margin:1px 0 3px}
+.tl p{margin:0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.82)}
+.map{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1168/880;background:#efe6d2}
+.map img,.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map polyline{stroke-dasharray:100;stroke-dashoffset:100}
+.map.draw polyline{animation:draw 1.6s var(--ease) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pin{position:absolute;transform:translate(-50%,-50%) scale(.4);opacity:0;display:flex;align-items:center;gap:5px;pointer-events:none}
+.map.draw .pin{animation:pop .45s var(--ease) forwards}
+@keyframes pop{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.pin i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c1);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:13px;color:#fff}
+.pin span{background:rgba(255,255,255,.94);color:#1b1b1b;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:7px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pin.left{flex-direction:row-reverse;transform-origin:right center}
+.mapnote{margin:8px 0 0;font-size:12px;color:rgba(255,255,255,.65)}
+.inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.inc li{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:14px}
+.info{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}
+.info dt{color:rgba(255,255,255,.7)}.info dd{margin:0}
+.fine{margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.6);text-align:center}
+#s2 .panel{position:sticky;bottom:12px;z-index:8;margin-top:8px}
+#app.s2 #s2{opacity:1;pointer-events:auto}
+.s2head{text-align:center;padding:0 20px}
+.s2head h2{margin:4px 0 0;font-weight:300;font-size:clamp(26px,3.2vw,44px)}
+.stage{position:relative;flex:1 1 auto;min-height:420px;perspective:1400px}
+.ticket{position:absolute;left:50%;top:50%;width:var(--tw);height:var(--th);margin-left:calc(var(--tw)/-2);margin-top:calc(var(--th)/-2);transform-style:preserve-3d;transition:transform .7s var(--ease),opacity .6s,filter .6s;cursor:pointer;border:0;padding:0;background:none;color:inherit;text-align:left}
+:root{--tw:280px;--th:484px;--gap:290px}
+@media (min-width:701px) and (max-height:820px){:root{--tw:244px;--th:422px;--gap:260px}}
+.tk{position:absolute;inset:0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.5);background:var(--c1)}
+.ticket.active .tk{box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.9)}
+.t-body{position:relative;flex:1 1 auto;display:flex;flex-direction:column;padding:12px 12px 0;transition:transform .7s var(--ease),opacity .6s}
+.t-in{flex:1 1 auto;border:2px solid var(--c2);border-radius:12px;background:var(--cream);display:flex;flex-direction:column;overflow:hidden}
+.t-top{background:var(--c1);color:#fff;text-align:center;padding:8px 6px 6px;font-size:12px;line-height:1.35;font-weight:700;letter-spacing:.04em}
+.t-title{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(20px,2.1vw,27px);color:var(--c1);text-align:center;padding:8px 6px 0;letter-spacing:.01em}
+.t-sub{font-size:11px;color:#3a2f25;text-align:center;padding:2px 6px 6px}
+.t-art{position:relative;flex:1 1 auto;min-height:0;margin:0 8px;border-radius:8px;overflow:hidden;background:#ddd}
+.t-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t-rows{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;padding:8px 12px 10px;font-size:11px;color:#2b241d}
+.t-rows dt{color:var(--c1);font-weight:700}.t-rows dd{margin:0}
+.t-perf{position:relative;height:14px;flex-shrink:0}
+.t-perf:before{content:"";position:absolute;left:14px;right:14px;top:6px;border-top:2px dashed rgba(255,255,255,.55)}
+.t-perf:after,.t-perf i{content:"";position:absolute;top:-2px;width:18px;height:18px;border-radius:50%;background:var(--navy)}
+.t-perf:after{right:-9px}.t-perf i{left:-9px}
+.t-stub{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:8px 14px 14px;color:#fff;transition:transform .7s var(--ease)}
+.t-stub .sb{font-size:10px;line-height:1.3;font-weight:700;opacity:.95;width:64px}
+.t-stub .bc{flex:1 1 auto;background:#fff;border-radius:6px;padding:5px 8px 3px;color:#111;text-align:center}
+.t-stub .bc b{display:block;font-family:Georgia,serif;font-size:11px;letter-spacing:.02em}
+.t-stub .bc svg{display:block;width:100%;height:24px}
+.t-stub .bc small{font-size:8px;letter-spacing:.08em}
+.shine{position:absolute;inset:0;border-radius:18px;pointer-events:none;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.35),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s}
+.ticket.active:hover .shine{opacity:1}
+.ticket.side{filter:brightness(.7) saturate(.9)}
+.ticket.tear .t-body{transform:translateY(-70px) rotate(-4deg);opacity:0}
+.ticket.tear .t-stub{transform:translateY(30px) rotate(3deg)}
+
+.theme-history{--c1:#6E4422;--c2:#B58A4E}
+.theme-food{--c1:#B3262C;--c2:#D9963E}
+.theme-maritime{--c1:#1D3C78;--c2:#6E9BD6}
+
+.nav{position:absolute;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;z-index:6;backdrop-filter:blur(6px)}
+.nav.l{left:clamp(10px,4vw,56px)}.nav.r{right:clamp(10px,4vw,56px)}
+.panel{margin:0 auto clamp(14px,3vw,32px);width:calc(100% - 28px);max-width:1000px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.pinfo{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pinfo b{font-size:19px;font-weight:500}.pinfo span{font-size:13px;color:rgba(255,255,255,.8)}
+.price{display:flex;flex-direction:column;gap:2px}
+.price b{font-size:24px}.price s{font-size:12px;color:rgba(255,255,255,.7)}
+.plabel{font-size:11px;color:rgba(255,255,255,.78)}
+.prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.save{font-style:normal;padding:3px 9px;border-radius:999px;background:var(--gold);color:#1b1408;font-size:12px;font-weight:700;white-space:nowrap}
+.rows .saveRow b{color:var(--gold)}
+.qty{display:flex;align-items:center;gap:6px;font-size:14px}
+.qty button{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:20px}
+.qty button.plus{background:#fff;color:var(--navy);border:0}
+.qty output{width:34px;text-align:center;font-size:18px;font-weight:700}
+.panel .cta{padding:0 26px}
+
+/* ---------- step 3 ---------- */
+#s3{display:flex;align-items:center;justify-content:center;padding:88px 14px 24px;opacity:0;pointer-events:none}
+#app.s3 #s3{opacity:1;pointer-events:auto}
+#app:not(.s2) #s2{display:none}
+#app.s2 #s3{display:none}
+.done{width:100%;max-width:460px;padding:30px 26px;display:flex;flex-direction:column;gap:18px;transform:translateY(30px) scale(.96);opacity:0}
+#app.s3 .done{animation:rise .8s var(--ease) .1s forwards}
+@keyframes rise{to{transform:none;opacity:1}}
+.check{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center}
+.done h2{margin:0;font-weight:300;font-size:34px}
+.code{font-size:14px;color:rgba(255,255,255,.85);letter-spacing:.06em}
+.rows{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);font-size:15px}
+.rows div{display:flex;justify-content:space-between}.rows span{color:rgba(255,255,255,.75)}
+.stubbig{border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;background:var(--c1)}
+.stubbig .bc{flex:1;background:#fff;border-radius:8px;padding:6px 10px;color:#111;text-align:center}
+.stubbig .bc svg{width:100%;height:34px;display:block}
+.stubbig .bc small{font-size:10px;letter-spacing:.1em}
+.tips{font-size:13px;line-height:1.7;color:rgba(255,255,255,.9)}
+.ghost{height:50px;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:15px}
+.ai{position:absolute;right:14px;bottom:6px;font-size:10px;color:rgba(255,255,255,.45);z-index:3}
+
+@media (max-width:700px){
+  :root{--tw:226px;--th:392px;--gap:150px}
+  header{padding:16px 18px}
+  .wm{font-size:9px;letter-spacing:.14em}
+  #s1{padding-top:72px;align-content:space-between}
+  .hero{flex-basis:100%;align-self:auto;justify-content:flex-start;padding-top:8px}
+  form.glass{max-width:none}
+  .stage{min-height:410px}
+  .nav{display:none}
+  .t-title{font-size:19px}
+  .t-rows{font-size:10px;padding:6px 10px 8px}
+  .panel{padding:14px 16px}
+  .panel .cta{flex:1 1 100%}
+  .price{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+  .price .prow{flex-basis:100%}
+  .pinfo span{display:none}
+  #s2{top:72px}
+  #s2 .s2first{height:auto;min-height:0}
+  .stage{min-height:420px}
+  .detail{grid-template-columns:minmax(0,1fr);padding-top:4px}
+  .dcard{padding:18px}
+  .pin span{font-size:10px;padding:2px 5px}
+  .pin i{width:22px;height:22px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app" class="s1">
+  <div class="bg" aria-hidden="true">
+    <div class="slides" id="slides"></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="streak"></div>
+
+  <header>
+    <button class="back" type="button" id="back">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-i="back">返回</span>
+    </button>
+    <span class="brand-wrap brand" data-i="brand">新拿场</span>
+    <span class="wm">ALL WAYS INCHEON<br>with 신나장도</span>
+  </header>
+
+  <!-- STEP 1 -->
+  <section id="s1" class="step">
+    <div class="hero">
+      <div class="sind" id="sind" aria-hidden="true"></div>
+      <span class="kicker">PORT &amp; LOCAL · INCHEON</span>
+      <h1 data-ih="h1">仁川岸上<br>主题游</h1>
+      <p class="heroSub" id="heroSub"></p>
+      <div class="chips"><span class="chip" data-i="chip1">开港场 · 历史</span><span class="chip" data-i="chip2">新浦市场 · 美食</span><span class="chip" data-i="chip3">月尾岛 · 海景</span></div>
+    </div>
+    <form class="glass" id="f1" novalidate>
+      <div class="fhead"><b data-i="fhead">预约门票</b><span>1 / 2</span></div>
+      <div class="field"><label for="cruise" data-i="cruise">邮轮</label><input id="cruise" name="cruise" type="text" data-ip="cruisePh" placeholder="您乘坐的邮轮名称" autocomplete="off"></div>
+      <div class="field"><label for="pax" data-i="pax">乘客编号</label><input id="pax" name="pax" type="text" data-ip="paxPh" placeholder="登船卡上的编号" autocomplete="off"></div>
+      <button class="cta" type="submit"><span data-i="cta1">选择门票</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <span class="note" id="note1">登船前预约享8折 · 船上付款 · 准时回船</span>
+      <div class="langs" role="group" aria-label="Language / 语言 / 언어">
+        <button type="button" data-lang="ko" lang="ko">한국어</button>
+        <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="s2" class="step">
+   <div class="s2first">
+    <div class="s2head"><span class="kicker">CHOOSE YOUR TICKET</span><h2 data-i="h2">选择您的主题门票</h2></div>
+    <div class="stage" id="stage">
+      <button class="nav l" type="button" id="prev" data-ia="prev" aria-label="上一张"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="nav r" type="button" id="next" data-ia="next" aria-label="下一张"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <button type="button" class="hint" id="hint"><span data-i="hint">向下滑动 · 查看行程与地图</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+   </div>
+
+   <div class="detail" id="detail">
+    <article class="dcard glass wide intro">
+      <span class="dtag" id="dTag"></span>
+      <h3 id="dTitle"></h3>
+      <p id="dIntro"></p>
+    </article>
+    <article class="dcard glass">
+      <h4 data-i="hIt">行程</h4>
+      <ol class="tl" id="dStops"></ol>
+    </article>
+    <article class="dcard glass">
+      <h4 data-i="hMap">主题地图</h4>
+      <div class="map" id="map">
+        <img src="assets/map.jpg" data-ialt="mapAlt" alt="仁川开港场一带插画地图" loading="lazy">
+        <svg viewBox="0 0 1168 880" aria-hidden="true"><polyline id="rOut" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/><polyline id="rIn" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></svg>
+        <div id="pins"></div>
+      </div>
+      <p class="mapnote" data-i="mapnote">插画地图仅示意位置关系</p>
+    </article>
+    <article class="dcard glass">
+      <h4 data-i="hInc">门票包含</h4>
+      <ul class="inc" id="dInc"></ul>
+    </article>
+    <article class="dcard glass">
+      <h4 data-i="hInfo">须知</h4>
+      <dl class="info" id="dInfo"></dl>
+    </article>
+    <p class="fine wide" data-i="fine">行程与地点为方案阶段内容，以实际出团为准 · 部分图片由AI生成</p>
+   </div>
+
+    <div class="panel glass">
+      <div class="pinfo"><b id="pName"></b><span id="pRoute"></span></div>
+      <div class="price"><span class="plabel" id="pLabel"></span><b id="pPrice"></b><span class="prow"><s id="pList"></s><em class="save" id="pSave"></em></span></div>
+      <div class="qty"><span data-i="qty">人数</span><button type="button" id="dec" data-ia="dec" aria-label="减少人数">−</button><output id="cnt">2</output><button type="button" class="plus" id="inc" data-ia="inc" aria-label="增加人数">+</button></div>
+      <button class="cta" type="button" id="confirm" data-i="confirm">确认预约 · 船上付款</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="s3" class="step">
+    <div class="done glass">
+      <div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div><h2 data-i="doneH">预约成功</h2><div class="code" id="dCode"></div></div>
+      <div class="stubbig" id="dStub"></div>
+      <div class="rows">
+        <div><span data-i="rCruise">邮轮</span><b id="dCruise"></b></div>
+        <div><span data-i="rTicket">门票</span><b id="dTicket"></b></div>
+        <div><span data-i="qty">人数</span><b id="dCnt"></b></div>
+        <div><span data-i="rPay">船上付款</span><b id="dTotal"></b></div>
+        <div class="saveRow" id="saveRow"><span data-i="rSave">已优惠</span><b id="dSave"></b></div>
+      </div>
+      <div class="tips" id="dTips"></div>
+      <button class="ghost" type="button" id="edit" data-i="edit">修改预约</button>
+    </div>
+  </section>
+  <span class="ai" data-i="ai">部分图片由AI生成</span>
+</div>
+
+<script>
+/* ====== 수정은 여기서: 가격·시간·티켓 정보 (문구는 ko / zh / en 3개 언어) ====== */
+var CONFIG = {
+  defaultLang: "zh",
+  price: 319,        // 预约价 (위안)
+  listPrice: 399,    // 船上现买价
+  returnTime: "16:30",
+  duration: { zh:"6–7小时", ko:"6–7시간", en:"6–7 hrs" },
+  slides: [
+    { src:"assets/bg_d.jpg", mobile:"assets/bg_m.jpg", label:{ zh:"仁川港 · 三大主题", ko:"인천항 · 세 가지 테마", en:"Incheon Port · Three themes" } },
+    { src:"assets/s_arrive.jpg",   label:{ zh:"仁川大桥 · 邮轮入港", ko:"인천대교 · 크루즈 입항", en:"Incheon Bridge · Cruise arrival" } },
+    { src:"assets/s_history.jpg",  label:{ zh:"开港场 · 百年街道", ko:"개항장 · 백 년 거리", en:"Open Port · Century-old streets" } },
+    { src:"assets/s_food.jpg",     label:{ zh:"新浦市场 · 美食", ko:"신포시장 · 먹거리", en:"Sinpo Market · Food" } },
+    { src:"assets/s_maritime.jpg", label:{ zh:"月尾岛 · 海边日落", ko:"월미도 · 바다 노을", en:"Wolmido · Seaside sunset" } }
+  ],
+  slideSeconds: 5,
+  /* 지도 위 위치(%): 그림지도 assets/map.jpg 기준 */
+  places: {
+    market:   { x:78, y:72, name:{ zh:"新浦国际市场", ko:"신포국제시장", en:"Sinpo Int'l Market" } },
+    oldbank:  { x:72, y:41, name:{ zh:"开港场近代建筑街", ko:"개항장 근대건축 거리", en:"Open Port heritage street" } },
+    lights:   { x:60, y:49, name:{ zh:"灯光街", ko:"줄전등 거리", en:"String-light street" } },
+    chinatown:{ x:45, y:36, name:{ zh:"唐人街", ko:"차이나타운", en:"Chinatown" } },
+    paifang:  { x:52, y:58, name:{ zh:"唐人街牌楼", ko:"차이나타운 패루", en:"Chinatown gate" } },
+    park:     { x:63, y:13, name:{ zh:"自由公园", ko:"자유공원", en:"Jayu Park" } },
+    train:    { x:20, y:44, name:{ zh:"月尾海洋列车", ko:"월미바다열차", en:"Wolmi Sea Train" } },
+    tower:    { x:17, y:12, name:{ zh:"月尾展望台", ko:"월미 전망대", en:"Wolmi observatory" } },
+    ferris:   { x:10, y:29, name:{ zh:"月尾岛游乐园", ko:"월미도 놀이공원", en:"Wolmido rides" } },
+    prom:     { x:9,  y:55, name:{ zh:"海边步道", ko:"해안 산책로", en:"Seaside promenade" } }
+  },
+  include: [
+    { zh:"欢迎礼包：便当盒 · 保温杯 · 海豹钥匙扣 · 胶片相机", ko:"웰컴키트: 도시락통 · 텀블러 · 물범 키링 · 필름카메라", en:"Welcome kit: lunchbox · tumbler · seal keyring · film camera" },
+    { zh:"往返专车", ko:"왕복 전용 차량", en:"Round-trip shuttle" },
+    { zh:"主题美食/拍照地图", ko:"테마 맛집·포토 지도", en:"Food & photo-spot map" },
+    { zh:"准时回船安排", ko:"정시 귀선 보장", en:"On-time return to the ship" }
+  ],
+  tickets: [
+    { id:"HIS", theme:"history", title:"HISTORY TICKET", img:"assets/t_history.jpg", bg:"assets/s_history.jpg",
+      sub:{ zh:"开港场历史主题", ko:"개항장 역사 테마", en:"Open Port history theme" },
+      name:{ zh:"历史主题票", ko:"역사 테마 티켓", en:"History ticket" },
+      route:{ zh:"唐人街 · 自由公园 · 开港场", ko:"차이나타운 · 자유공원 · 개항장", en:"Chinatown · Jayu Park · Open Port" },
+      tag:{ zh:"历史 · HISTORY", ko:"역사 · HISTORY", en:"HISTORY" },
+      headline:{ zh:"走进1883年开港的仁川", ko:"1883년 개항한 인천 속으로", en:"Step into Incheon, opened as a port in 1883" },
+      intro:{ zh:"从唐人街牌楼出发，登上自由公园俯瞰港口，再沿开港场的近代建筑街一路走到灯光亮起。不需要背历史，边走边看就好。",
+              ko:"차이나타운 패루에서 출발해 자유공원에 올라 항구를 내려다보고, 개항장 근대건축 거리를 따라 불이 켜질 때까지 걷습니다. 역사를 외울 필요 없이 걸으며 보면 됩니다.",
+              en:"Start at the Chinatown gate, climb Jayu Park for a view over the port, then walk the Open Port heritage street until the lights come on. No history homework needed — just look as you walk." },
+      stops:[
+        { p:"paifang", when:"aft", desc:{ zh:"唐人街的入口。1884年，这一带设立了清国租界。", ko:"차이나타운의 입구. 1884년 이 일대에 청국 조계지가 설치됐습니다.", en:"The entrance to Chinatown. A Qing concession was set up here in 1884." } },
+        { p:"chinatown", when:"aft", desc:{ zh:"三国志壁画街，以及旧共和春建筑里的炸酱面博物馆。", ko:"삼국지 벽화거리, 옛 공화춘 건물에 들어선 짜장면박물관.", en:"The Three Kingdoms mural street and the Jajangmyeon Museum in the old Gonghwachun building." } },
+        { p:"park", when:"preDusk", desc:{ zh:"山顶公园，可以俯瞰仁川港。", ko:"인천항을 내려다볼 수 있는 언덕 위 공원.", en:"A hilltop park overlooking Incheon Port." } },
+        { p:"oldbank", when:"dusk", desc:{ zh:"仁川开港博物馆（旧日本第一银行）等近代建筑，外观为主，入内可选。", ko:"인천개항박물관(옛 일본제1은행) 등 근대건축. 외관 위주이며 내부 관람은 선택입니다.", en:"Heritage buildings such as the Incheon Open Port Museum (former Japanese First Bank). Mostly exteriors; going inside is optional." } },
+        { p:"lights", when:"afterSun", desc:{ zh:"灯串亮起的木造街道，最适合拍照。", ko:"줄전등이 켜지는 목조 상가 거리. 사진 찍기 가장 좋은 때입니다.", en:"A wooden shopfront street under string lights — best for photos." } } ],
+      extra:null },
+    { id:"FOO", theme:"food", title:"FOOD TICKET", img:"assets/t_food.jpg", bg:"assets/s_food.jpg",
+      sub:{ zh:"新浦市场美食主题", ko:"신포시장 미식 테마", en:"Sinpo Market food theme" },
+      name:{ zh:"美食主题票", ko:"미식 테마 티켓", en:"Food ticket" },
+      route:{ zh:"新浦国际市场 · 开港场 · 唐人街", ko:"신포국제시장 · 개항장 · 차이나타운", en:"Sinpo Market · Open Port · Chinatown" },
+      tag:{ zh:"美食 · FOOD", ko:"미식 · FOOD", en:"FOOD" },
+      headline:{ zh:"用铜钱逛市场，一盒装满仁川味道", ko:"엽전으로 시장을 돌며, 도시락에 인천을 담다", en:"Shop the market with brass coins, fill a box with Incheon" },
+      intro:{ zh:"在新浦国际市场领取铜钱和美食地图，在加盟店用铜钱换小吃，装进可重复使用的便当盒。吃饱后沿开港场散步，在唐人街的红灯笼下结束一天。用餐时间不固定，照着地图自由选择。",
+              ko:"신포국제시장에서 엽전과 맛집 지도를 받아, 가맹 점포에서 엽전으로 먹거리를 바꿔 다회용 도시락통에 담습니다. 배를 채운 뒤 개항장을 걷고, 차이나타운 홍등 아래에서 하루를 마무리합니다. 식사 시간은 정해져 있지 않아 지도를 보고 자유롭게 고르면 됩니다.",
+              en:"Pick up brass coins and a food map at Sinpo International Market, swap coins for snacks at partner stalls and fill your reusable lunchbox. Then stroll the Open Port and end the day under Chinatown's red lanterns. No fixed meal times — choose freely from the map." },
+      stops:[
+        { p:"market", when:"aft", desc:{ zh:"领取铜钱与美食地图，在加盟店用铜钱换小吃。", ko:"엽전과 맛집 지도를 받고, 가맹 점포에서 엽전으로 먹거리를 바꿉니다.", en:"Get your coins and food map, then swap coins for snacks at partner stalls." } },
+        { p:"oldbank", when:"dusk", desc:{ zh:"百年银行建筑外观，可选择入内参观。", ko:"백 년 된 은행 건물 외관. 내부 관람은 선택입니다.", en:"Century-old bank buildings; going inside is optional." } },
+        { p:"lights", when:"sunset", desc:{ zh:"灯串亮起的木造街道，最佳拍照时间。", ko:"줄전등이 켜지는 거리. 사진 찍기 가장 좋은 시간입니다.", en:"The string lights come on — the best time for photos." } },
+        { p:"chinatown", when:"night", desc:{ zh:"红灯笼夜景，晚餐从美食地图中自由选择。", ko:"홍등 야경. 저녁은 맛집 지도에서 자유롭게 고릅니다.", en:"Red-lantern night views; pick dinner freely from the food map." } } ],
+      extra:{ zh:"市场铜钱", ko:"시장 엽전", en:"Market brass coins" } },
+    { id:"MAR", theme:"maritime", title:"MARITIME VIEW TICKET", img:"assets/t_maritime.jpg", bg:"assets/s_maritime.jpg",
+      sub:{ zh:"月尾岛海景主题", ko:"월미도 바다 전망 테마", en:"Wolmido sea-view theme" },
+      name:{ zh:"海景主题票", ko:"바다 전망 테마 티켓", en:"Sea-view ticket" },
+      route:{ zh:"月尾岛 · 海洋列车 · 日落", ko:"월미도 · 바다열차 · 노을", en:"Wolmido · Sea Train · Sunset" },
+      tag:{ zh:"海景 · MARITIME VIEW", ko:"바다 · MARITIME VIEW", en:"MARITIME VIEW" },
+      headline:{ zh:"坐上海边列车，看月尾岛的海与日落", ko:"바다열차를 타고, 월미도의 바다와 노을을", en:"Ride the sea train, catch Wolmido's sea and sunset" },
+      intro:{ zh:"乘观光列车绕月尾岛一圈，登上展望台看仁川港，再到海边步道等一场日落。",
+              ko:"관광열차로 월미도를 한 바퀴 돌고, 전망대에 올라 인천항을 본 뒤, 해안 산책로에서 노을을 기다립니다.",
+              en:"Circle Wolmido on the sightseeing train, look over Incheon Port from the observatory, then wait for the sunset on the seaside promenade." },
+      stops:[
+        { p:"train", when:"aft", desc:{ zh:"沿海岸绕行月尾岛的观光列车。", ko:"해안을 따라 월미도를 도는 관광열차.", en:"A sightseeing train that circles Wolmido along the coast." } },
+        { p:"tower", when:"aft", desc:{ zh:"俯瞰仁川港与大海。", ko:"인천항과 바다를 내려다보는 곳.", en:"Views over Incheon Port and the sea." } },
+        { p:"ferris", when:"dusk", desc:{ zh:"摩天轮与海边游乐设施。", ko:"대관람차와 바닷가 놀이기구.", en:"Ferris wheel and seaside rides." } },
+        { p:"prom", when:"sunset2", desc:{ zh:"沿海散步，等一场日落。", ko:"바닷가를 걸으며 노을을 기다립니다.", en:"Walk by the sea and wait for the sunset." } } ],
+      extra:null }
+  ]
+};
+
+/* 화면 문구 */
+var I18N = {
+  zh:{ htmlLang:"zh-CN", title:"新拿场主题游通票", back:"返回", brand:"新拿场", h1:"仁川岸上<br>主题游", sub:function(d){return "游览约"+d+" · 三条主题路线 · 准时回船";},
+    chip1:"开港场 · 历史", chip2:"新浦市场 · 美食", chip3:"月尾岛 · 海景", fhead:"预约门票",
+    cruise:"邮轮", cruisePh:"您乘坐的邮轮名称", pax:"乘客编号", paxPh:"登船卡上的编号", cta1:"选择门票",
+    note:function(p,z){return "登船前预约享"+z+"折 · 船上付款 · 准时回船";}, noteOnb:"船上购买 · 船上付款 · 准时回船", preLabel:"登船前预约价", onbLabel:"船上购买价", h2:"选择您的主题门票", prev:"上一张", next:"下一张",
+    hint:"向下滑动 · 查看行程与地图", hIt:"行程", hMap:"主题地图", mapAlt:"仁川开港场一带插画地图",
+    mapnote:"插画地图仅示意位置关系", hInc:"门票包含", hInfo:"须知",
+    fine:"行程与地点为方案阶段内容，以实际出团为准 · 部分图片由AI生成",
+    qty:"人数", dec:"减少人数", inc:"增加人数", confirm:"确认预约 · 船上付款", doneH:"预约成功", codeP:"预约编号",
+    rCruise:"邮轮", rTicket:"门票", rPay:"船上付款", edit:"修改预约", ai:"部分图片由AI生成",
+    pass:"新拿场主题游通票", stub:"新拿场<br>主题游通票", tDur:"时长", tRet:"回船集合", tStops:"主要地点",
+    iMeet:"集合地点", meet:"[集合地点]", iPay:"付款", payWhere:"船上旅游服务台（出示预约页面）", iPrice:"价格",
+    money:function(v){return "¥"+v.toLocaleString("en-US");}, per:" /人", listP:function(v){return "登船后 ¥"+v;},
+    priceLine:function(a,b){return "登船前预约 ¥"+a+" / 登船后购买 ¥"+b+"（提前预约省 ¥"+(b-a)+"）";}, priceOnb:function(b,a){return "船上购买 ¥"+b+"（登船前预约价为 ¥"+a+"）";}, save:function(sv,pct,z){return "省¥"+sv+" · "+z+"折";}, rSave:"已优惠", guests:function(c){return c+" 人";},
+    tips:function(r){return "· 请在船上旅游服务台出示此页面并付款<br>· 下船后请于 [集合地点] 集合 · 回船集合 "+r;},
+    when:{ aft:"下午", preDusk:"傍晚前", dusk:"傍晚", afterSun:"日落后", sunset:"日落时分", night:"入夜", sunset2:"日落" } },
+  ko:{ htmlLang:"ko", title:"신나장 테마 투어 패스", back:"뒤로", brand:"신나장도", h1:"인천 기항지<br>테마 투어", sub:function(d){return "투어 "+d+" · 테마 3가지 · 정시 귀선";},
+    chip1:"개항장 · 역사", chip2:"신포시장 · 미식", chip3:"월미도 · 바다", fhead:"티켓 예약",
+    cruise:"크루즈", cruisePh:"탑승하신 크루즈 이름", pax:"탑승자 번호", paxPh:"승선카드에 적힌 번호", cta1:"티켓 고르기",
+    note:function(p){return "탑승 전 예약 "+p+"% 할인 · 결제는 선내에서 · 정시 귀선";}, noteOnb:"선내 구매 · 결제는 선내에서 · 정시 귀선", preLabel:"탑승 전 예약가", onbLabel:"선내 구매가", h2:"테마 티켓을 고르세요", prev:"이전", next:"다음",
+    hint:"아래로 내려 일정과 지도 보기", hIt:"일정", hMap:"테마 지도", mapAlt:"인천 개항장 일대 그림지도",
+    mapnote:"그림지도는 위치 관계만 나타냅니다", hInc:"포함 내역", hInfo:"안내",
+    fine:"일정과 장소는 기획 단계 안이며 실제 운영에 따라 달라질 수 있습니다 · 일부 이미지는 AI로 생성했습니다",
+    qty:"인원", dec:"인원 줄이기", inc:"인원 늘리기", confirm:"예약 확정 · 선내 결제", doneH:"예약 완료", codeP:"예약번호",
+    rCruise:"크루즈", rTicket:"티켓", rPay:"선내 결제 금액", edit:"예약 수정", ai:"일부 이미지는 AI로 생성",
+    pass:"신나장 테마 투어 패스", stub:"신나장<br>테마 투어 패스", tDur:"소요 시간", tRet:"귀선 집합", tStops:"주요 장소",
+    iMeet:"집합 장소", meet:"[집합 장소]", iPay:"결제", payWhere:"선내 투어데스크 (예약 화면 제시)", iPrice:"가격",
+    money:function(v){return v.toLocaleString("en-US")+"위안";}, per:" /인", listP:function(v){return "탑승 후 "+v+"위안";},
+    priceLine:function(a,b){return "탑승 전 예약 "+a+"위안 / 탑승 후 구매 "+b+"위안 (미리 예약 시 "+(b-a)+"위안 할인)";}, priceOnb:function(b,a){return "선내 구매 "+b+"위안 (탑승 전 예약가는 "+a+"위안)";}, save:function(sv,pct){return sv+"위안 할인 ("+pct+"%)";}, rSave:"할인 금액", guests:function(c){return c+"명";},
+    tips:function(r){return "· 선내 투어데스크에서 이 화면을 보여 주고 결제해 주세요<br>· 하선 후 [집합 장소]에서 모입니다 · 귀선 집합 "+r;},
+    when:{ aft:"오후", preDusk:"해 지기 전", dusk:"해 질 녘", afterSun:"해 진 뒤", sunset:"해 질 무렵", night:"밤", sunset2:"노을" } },
+  en:{ htmlLang:"en", title:"Sinnajang Theme Tour Pass", back:"Back", brand:"Sinnajang", h1:"Incheon<br>Shore Excursions", sub:function(d){return "Tour: "+d+" · 3 themes · Back on board on time";},
+    chip1:"Open Port · History", chip2:"Sinpo Market · Food", chip3:"Wolmido · Sea view", fhead:"Book a ticket",
+    cruise:"Cruise ship", cruisePh:"Name of your cruise ship", pax:"Passenger no.", paxPh:"Number on your boarding card", cta1:"Choose a ticket",
+    note:function(p){return p+"% off when booked before boarding · Pay on board · Back on time";}, noteOnb:"Onboard booking · Pay on board · Back on time", preLabel:"Pre-boarding price", onbLabel:"Onboard price", h2:"Choose your theme ticket", prev:"Previous", next:"Next",
+    hint:"Scroll down for itinerary & map", hIt:"Itinerary", hMap:"Theme map", mapAlt:"Illustrated map of Incheon's old port area",
+    mapnote:"Illustration shows approximate locations only", hInc:"What's included", hInfo:"Good to know",
+    fine:"Itinerary and stops are at the planning stage and may change · Some images are AI-generated",
+    qty:"Guests", dec:"Fewer guests", inc:"More guests", confirm:"Confirm · Pay on board", doneH:"Booking confirmed", codeP:"Booking no.",
+    rCruise:"Cruise ship", rTicket:"Ticket", rPay:"Pay on board", edit:"Edit booking", ai:"Some images are AI-generated",
+    pass:"Sinnajang Theme Tour Pass", stub:"Sinnajang<br>Tour Pass", tDur:"Duration", tRet:"Back to ship", tStops:"Main stops",
+    iMeet:"Meeting point", meet:"[Meeting point]", iPay:"Payment", payWhere:"Onboard tour desk (show this booking)", iPrice:"Price",
+    money:function(v){return "CNY "+v.toLocaleString("en-US");}, per:" /person", listP:function(v){return "After boarding CNY "+v;},
+    priceLine:function(a,b){return "Before boarding CNY "+a+" / after boarding CNY "+b+" (save CNY "+(b-a)+" by booking early)";}, priceOnb:function(b,a){return "Onboard CNY "+b+" (pre-boarding price CNY "+a+")";}, save:function(sv,pct){return "Save CNY "+sv+" ("+pct+"% off)";}, rSave:"You save", guests:function(c){return c+(c===1?" guest":" guests");},
+    tips:function(r){return "· Show this page at the onboard tour desk to pay<br>· Meet at [meeting point] after disembarking · Back to the ship by "+r;},
+    when:{ aft:"Afternoon", preDusk:"Before dusk", dusk:"Dusk", afterSun:"After sunset", sunset:"Sunset", night:"Evening", sunset2:"Sunset" } }
+};
+/* =============================================== */
+
+(function(){
+  var app=document.getElementById('app'), stage=document.getElementById('stage');
+  var T=CONFIG.tickets, n=T.length, sel=1, count=2, els=[], lang=CONFIG.defaultLang, booking=null;
+  /* 가격 구분: 기본 주소 = 탑승 전 예약(319) / 주소 끝에 #onboard = 선내 구매(399) */
+  var ONB=/onboard/i.test(location.hash);
+  function unit(){ return ONB?CONFIG.listPrice:CONFIG.price; }
+  try{ var saved=localStorage.getItem('snj-lang'); if(saved&&I18N[saved]) lang=saved; }catch(e){}
+  function L(v){ return (v&&typeof v==='object')?(v[lang]||v.zh):v; }
+  function U(){ return I18N[lang]; }
+
+  function barcode(seed){
+    var x=0,s='',r=seed*9301+49297;
+    for(var i=0;i<46;i++){r=(r*9301+49297)%233280;var w=1+Math.floor(r/233280*3);if(i%2===0)s+='<rect x="'+x+'" y="0" width="'+w+'" height="30" fill="#111"/>';x+=w;}
+    return '<svg viewBox="0 0 '+x+' 30" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>';
+  }
+  /* page-1 slideshow */
+  var S=CONFIG.slides, sbox=document.getElementById('slides'), sind=document.getElementById('sind'), sEls=[], bars=[], cur=0;
+  S.forEach(function(sl,i){
+    var d=document.createElement('div'); d.className='slide';
+    d.innerHTML='<picture>'+(sl.mobile?'<source media="(max-width:700px)" srcset="'+sl.mobile+'">':'')+'<img src="'+sl.src+'" alt=""'+(i>1?' loading="lazy"':'')+'></picture>';
+    sbox.appendChild(d); sEls.push(d);
+    var b=document.createElement('span'); b.className='bar'; b.innerHTML='<i></i>'; sind.appendChild(b); bars.push(b);
+  });
+  var lab=document.createElement('span'); lab.className='lab'; sind.appendChild(lab);
+  function show(k){
+    cur=k; sEls.forEach(function(d,i){ d.classList.toggle('on',i===k); });
+    bars.forEach(function(b,i){ b.classList.remove('on'); b.classList.toggle('done',i<k); });
+    void sind.offsetWidth; bars[k].classList.add('on'); lab.textContent=L(S[k].label);
+  }
+  setInterval(function(){ if(app.classList.contains('s1')) show((cur+1)%S.length); }, (CONFIG.slideSeconds||5)*1000);
+
+  var bgBox=document.querySelector('.bg'), layers=[];
+  T.forEach(function(t){ var d=document.createElement('div'); d.className='tbg'; d.innerHTML='<img src="'+t.bg+'" alt="">'; bgBox.appendChild(d); layers.push(d); });
+  var tint=document.createElement('div'); tint.className='tint'; bgBox.appendChild(tint);
+
+  function ticketHTML(t,i){
+    var u=U();
+    return '<div class="tk"><div class="t-body"><div class="t-in">'+
+      '<div class="t-top">신나장 테마 투어 패스<br>新拿场主题游通票</div>'+
+      '<div class="t-title">'+t.title+'</div><div class="t-sub">'+L(t.sub)+'</div>'+
+      '<div class="t-art"><img src="'+t.img+'" alt="" loading="lazy"></div>'+
+      '<dl class="t-rows"><dt>'+u.tDur+'</dt><dd>'+L(CONFIG.duration)+'</dd><dt>'+u.tRet+'</dt><dd>'+CONFIG.returnTime+'</dd><dt>'+u.tStops+'</dt><dd>'+L(t.route)+'</dd></dl>'+
+      '</div></div><div class="t-perf"><i></i></div>'+
+      '<div class="t-stub"><span class="sb">'+u.stub+'</span><span class="bc"><b>'+t.title+'</b>'+barcode(i+3)+'<small>SNJ-'+t.id+'-0000</small></span></div>'+
+      '<div class="shine"></div></div>';
+  }
+  T.forEach(function(t,i){
+    var b=document.createElement('button'); b.type='button'; b.className='ticket theme-'+t.theme; b.setAttribute('aria-label',t.title);
+    b.innerHTML=ticketHTML(t,i);
+    b.addEventListener('click',function(){ if(sel!==i){sel=i;layout();} });
+    b.addEventListener('pointermove',function(e){ if(!b.classList.contains('active'))return; var r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height; b.style.setProperty('--mx',px*100+'%');b.style.setProperty('--my',py*100+'%'); b.style.transform=pose(0)+' rotateX('+((.5-py)*12)+'deg) rotateY('+((px-.5)*14)+'deg)'; });
+    b.addEventListener('pointerleave',function(){ if(b.classList.contains('active')) b.style.transform=pose(0); });
+    stage.appendChild(b); els.push(b);
+  });
+  function gap(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap'))||300;}
+  function pose(o){ if(o===0) return 'translateX(0) translateZ(30px) rotateY(0deg)'; return 'translateX('+(o*gap())+'px) translateZ(-260px) rotateY('+(-o*42)+'deg)'; }
+  function panel(){
+    var t=T[sel], u=U();
+    document.getElementById('pName').textContent=L(t.name)+' · '+t.title;
+    document.getElementById('pRoute').textContent=L(t.route)+' · '+L(CONFIG.duration);
+    var d=disc();
+    document.getElementById('pLabel').textContent=ONB?u.onbLabel:u.preLabel;
+    document.getElementById('pPrice').textContent=u.money(unit())+u.per;
+    document.getElementById('pList').textContent=ONB?'':u.listP(CONFIG.listPrice);
+    document.getElementById('pSave').textContent=ONB?'':u.save(d.sv,d.pct,d.zhe);
+    document.getElementById('pSave').style.display=ONB?'none':'';
+  }
+  function disc(){ var sv=CONFIG.listPrice-CONFIG.price; return { sv:sv, pct:Math.round(sv/CONFIG.listPrice*100), zhe:Math.round(CONFIG.price/CONFIG.listPrice*10*10)/10 }; }
+  function layout(){
+    els.forEach(function(b,i){ var o=((i-sel+1+n)%n)-1; b.style.transitionDelay='0s'; b.style.transform=pose(o); b.style.zIndex=o===0?3:2; b.classList.toggle('active',o===0); b.classList.toggle('side',o!==0); b.setAttribute('aria-pressed',o===0); });
+    layers.forEach(function(d,i){ d.classList.toggle('on',i===sel); });
+    renderDetail(); panel();
+  }
+  var shown=-1, detail=document.getElementById('detail'), mapEl=document.getElementById('map');
+  function fillDetail(){
+    var t=T[sel], u=U(), P=CONFIG.places;
+    detail.className='detail theme-'+t.theme;
+    document.getElementById('dTag').textContent=L(t.tag);
+    document.getElementById('dTitle').textContent=L(t.headline);
+    document.getElementById('dIntro').textContent=L(t.intro);
+    document.getElementById('dStops').innerHTML=t.stops.map(function(st,k){ return '<li><span class="n">'+(k+1)+'</span><div><span class="when">'+u.when[st.when]+'</span><b>'+L(P[st.p].name)+'</b><p>'+L(st.desc)+'</p></div></li>'; }).join('');
+    var pts=t.stops.map(function(st){ var q=P[st.p]; return (q.x*11.68).toFixed(1)+','+(q.y*8.8).toFixed(1); }).join(' ');
+    ['rOut','rIn'].forEach(function(id){ document.getElementById(id).setAttribute('points',pts); });
+    document.getElementById('rIn').setAttribute('stroke',getComputedStyle(detail).getPropertyValue('--c1').trim()||'#B3262C');
+    document.getElementById('pins').innerHTML=t.stops.map(function(st,k){ var q=P[st.p]; return '<div class="pin'+(q.x>72?' left':'')+'" style="left:'+q.x+'%;top:'+q.y+'%;animation-delay:'+(0.3+k*0.18)+'s"><i>'+(k+1)+'</i><span>'+L(q.name)+'</span></div>'; }).join('');
+    var inc=CONFIG.include.map(L); if(t.extra) inc.splice(1,0,L(t.extra));
+    document.getElementById('dInc').innerHTML=inc.map(function(x){return '<li>'+x+'</li>';}).join('');
+    document.getElementById('dInfo').innerHTML='<dt>'+u.tDur+'</dt><dd>'+L(CONFIG.duration)+'</dd><dt>'+u.tRet+'</dt><dd>'+CONFIG.returnTime+'</dd><dt>'+u.iMeet+'</dt><dd>'+u.meet+'</dd><dt>'+u.iPay+'</dt><dd>'+u.payWhere+'</dd><dt>'+u.iPrice+'</dt><dd>'+(ONB?u.priceOnb(CONFIG.listPrice,CONFIG.price):u.priceLine(CONFIG.price,CONFIG.listPrice))+'</dd>';
+    mapEl.classList.remove('draw'); void mapEl.offsetWidth; mapEl.classList.add('draw');
+  }
+  function renderDetail(){
+    if(shown===sel) return; var first=shown===-1; shown=sel;
+    detail.classList.add('swap');
+    setTimeout(fillDetail, first?0:220);
+  }
+  function fillDone(){
+    if(!booking) return; var t=T[booking.sel], u=U();
+    document.getElementById('dCode').textContent=u.codeP+' '+booking.code;
+    var st=document.getElementById('dStub'); st.className='stubbig theme-'+t.theme;
+    st.innerHTML='<span style="font-size:12px;font-weight:700;line-height:1.3;width:76px">'+u.stub+'</span><span class="bc"><b style="font-family:Georgia,serif;font-size:13px">'+t.title+'</b>'+barcode(booking.sel+11)+'<small>'+booking.code+'</small></span>';
+    document.getElementById('dCruise').textContent=booking.cruise;
+    document.getElementById('dTicket').textContent=L(t.name);
+    document.getElementById('dCnt').textContent=u.guests(booking.count);
+    document.getElementById('dTotal').textContent=u.money(unit()*booking.count);
+    document.getElementById('dSave').textContent=u.money((CONFIG.listPrice-CONFIG.price)*booking.count);
+    document.getElementById('saveRow').style.display=ONB?'none':'';
+    document.getElementById('dTips').innerHTML=u.tips(CONFIG.returnTime);
+  }
+
+  /* language */
+  function applyLang(l){
+    lang=l; var u=U();
+    try{ localStorage.setItem('snj-lang',l); }catch(e){}
+    document.documentElement.lang=u.htmlLang; document.title=u.title;
+    document.querySelectorAll('[data-i]').forEach(function(el){ var v=u[el.getAttribute('data-i')]; if(typeof v==='string') el.textContent=v; });
+    document.querySelectorAll('[data-ih]').forEach(function(el){ el.innerHTML=u[el.getAttribute('data-ih')]; });
+    document.querySelectorAll('[data-ip]').forEach(function(el){ el.placeholder=u[el.getAttribute('data-ip')]; });
+    document.querySelectorAll('[data-ia]').forEach(function(el){ el.setAttribute('aria-label',u[el.getAttribute('data-ia')]); });
+    document.querySelectorAll('[data-ialt]').forEach(function(el){ el.alt=u[el.getAttribute('data-ialt')]; });
+    document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang')===l); });
+    document.getElementById('heroSub').textContent=u.sub(L(CONFIG.duration));
+    var dd=disc(); document.getElementById('note1').textContent=ONB?u.noteOnb:u.note(dd.pct,dd.zhe);
+    lab.textContent=L(S[cur].label);
+    els.forEach(function(b,i){ b.innerHTML=ticketHTML(T[i],i); });
+    panel(); shown=sel; fillDetail(); fillDone();
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){ b.addEventListener('click',function(){ applyLang(b.getAttribute('data-lang')); }); });
+
+  document.getElementById('hint').addEventListener('click',function(){ var s2=document.getElementById('s2'); s2.scrollTo({top:detail.offsetTop-90,behavior:'smooth'}); });
+  function flyIn(){
+    els.forEach(function(b,i){ b.style.transition='none'; b.style.opacity='0'; b.style.transform='translateX('+((i-1)*60)+'px) translateZ(-1600px) rotateY('+(70-i*30)+'deg) rotateZ('+(-10+i*8)+'deg)'; });
+    void stage.offsetWidth;
+    els.forEach(function(b){ b.style.transition=''; b.style.opacity=''; });
+    layout();
+    els.forEach(function(b,i){ b.style.transitionDelay=(0.55+i*0.12)+'s'; });
+  }
+  function go(step){ app.classList.remove('s1','s2','s3'); app.classList.add(step); }
+
+  document.getElementById('f1').addEventListener('submit',function(e){
+    e.preventDefault(); var ok=true;
+    ['cruise','pax'].forEach(function(id){ var f=document.getElementById(id).parentNode; f.classList.remove('err'); if(!document.getElementById(id).value.trim()){ void f.offsetWidth; f.classList.add('err'); ok=false; } });
+    if(!ok) return;
+    app.classList.add('going'); setTimeout(function(){app.classList.remove('going');},1100);
+    document.getElementById('s2').scrollTop=0; go('s2'); flyIn();
+  });
+  document.getElementById('back').addEventListener('click',function(){ go('s1'); });
+  document.getElementById('prev').addEventListener('click',function(){ sel=(sel-1+n)%n; layout(); });
+  document.getElementById('next').addEventListener('click',function(){ sel=(sel+1)%n; layout(); });
+  document.getElementById('inc').addEventListener('click',function(){ count=Math.min(20,count+1); document.getElementById('cnt').textContent=count; });
+  document.getElementById('dec').addEventListener('click',function(){ count=Math.max(1,count-1); document.getElementById('cnt').textContent=count; });
+  var sx=null; stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',function(e){ if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){ sel=(sel+(dx<0?1:-1)+n)%n; layout(); } sx=null; });
+
+  document.getElementById('confirm').addEventListener('click',function(){
+    var t=T[sel], b=els[sel];
+    booking={ sel:sel, count:count, cruise:document.getElementById('cruise').value, code:'SNJ-'+t.id+'-'+String(Math.floor(1000+Math.random()*9000)) };
+    b.classList.add('tear'); fillDone();
+    setTimeout(function(){ go('s3'); b.classList.remove('tear'); },750);
+  });
+  document.getElementById('edit').addEventListener('click',function(){ go('s2'); layout(); });
+  window.addEventListener('resize',function(){ if(app.classList.contains('s2')) layout(); });
+
+  show(0); layout(); applyLang(lang);
+})();
+</script>
+</body>
+</html>
