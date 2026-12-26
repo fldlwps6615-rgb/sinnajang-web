@@ -279,7 +279,7 @@ form.glass{flex:1 1 360px;max-width:420px;padding:24px;display:flex;flex-directi
       <button class="cta" type="submit"><span data-i="cta1">选择门票</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
-      <span class="note" id="note1">登船前预约享8折 · 船上付款 · 准时回船</span>
+      <span class="note" id="note1">登船前预约享8折 · 支付定金 · 准时回船</span>
       <div class="langs" role="group" aria-label="Language / 语言 / 언어">
         <button type="button" data-lang="ko" lang="ko">한국어</button>
         <button type="button" data-lang="zh" lang="zh-CN">中文</button>
@@ -335,7 +335,7 @@ form.glass{flex:1 1 360px;max-width:420px;padding:24px;display:flex;flex-directi
       <div class="pinfo"><b id="pName"></b><span id="pRoute"></span></div>
       <div class="price"><span class="plabel" id="pLabel"></span><b id="pPrice"></b><span class="prow"><s id="pList"></s><em class="save" id="pSave"></em></span></div>
       <div class="qty"><span data-i="qty">人数</span><button type="button" id="dec" data-ia="dec" aria-label="减少人数">−</button><output id="cnt">2</output><button type="button" class="plus" id="inc" data-ia="inc" aria-label="增加人数">+</button></div>
-      <button class="cta" type="button" id="confirm" data-i="confirm">确认预约 · 船上付款</button>
+      <button class="cta" type="button" id="confirm" data-i="confirm">确认预约 · 支付定金</button>
     </div>
   </section>
 
@@ -349,7 +349,7 @@ form.glass{flex:1 1 360px;max-width:420px;padding:24px;display:flex;flex-directi
         <div><span data-i="rCruise">邮轮</span><b id="dCruise"></b></div>
         <div><span data-i="rTicket">门票</span><b id="dTicket"></b></div>
         <div><span data-i="qty">人数</span><b id="dCnt"></b></div>
-        <div><span data-i="rPay">船上付款</span><b id="dTotal"></b></div>
+        <div><span data-i="rPay">总金额</span><b id="dTotal"></b></div>
         <div class="saveRow" id="saveRow"><span data-i="rSave">已优惠</span><b id="dSave"></b></div>
       </div>
       <div class="tips" id="dTips"></div>
@@ -449,47 +449,47 @@ var I18N = {
   zh:{ htmlLang:"zh-CN", title:"新拿场主题游通票", back:"返回", brand:"新拿场", h1:"仁川岸上<br>主题游", sub:function(d){return "游览约"+d+" · 三条主题路线 · 准时回船";},
     chip1:"开港场 · 历史", chip2:"新浦市场 · 美食", chip3:"月尾岛 · 海景", fhead:"预约门票",
     cruise:"邮轮", cruisePh:"您乘坐的邮轮名称", pax:"乘客编号", paxPh:"登船卡上的编号", cta1:"选择门票",
-    note:function(p,z){return "登船前预约享"+z+"折 · 船上付款 · 准时回船";}, noteOnb:"船上购买 · 船上付款 · 准时回船", preLabel:"登船前预约价", onbLabel:"船上购买价", h2:"选择您的主题门票", prev:"上一张", next:"下一张",
+    note:function(p,z){return "登船前预约享"+z+"折 · 支付定金 · 准时回船";}, noteOnb:"船上购买 · 支付定金 · 准时回船", preLabel:"登船前预约价", onbLabel:"船上购买价", h2:"选择您的主题门票", prev:"上一张", next:"下一张",
     hint:"向下滑动 · 查看行程与地图", hIt:"行程", hMap:"主题地图", mapAlt:"仁川开港场一带插画地图",
     mapnote:"插画地图仅示意位置关系", hInc:"门票包含", hInfo:"须知",
     fine:"行程与地点为方案阶段内容，以实际出团为准 · 部分图片由AI生成",
-    qty:"人数", dec:"减少人数", inc:"增加人数", confirm:"确认预约 · 船上付款", doneH:"预约成功", codeP:"预约编号",
-    rCruise:"邮轮", rTicket:"门票", rPay:"船上付款", edit:"修改预约", ai:"部分图片由AI生成",
+    qty:"人数", dec:"减少人数", inc:"增加人数", confirm:"确认预约 · 支付定金", doneH:"预约成功", codeP:"预约编号",
+    rCruise:"邮轮", rTicket:"门票", rPay:"总金额", edit:"修改预约", ai:"部分图片由AI生成",
     pass:"新拿场主题游通票", stub:"新拿场<br>主题游通票", tDur:"时长", tRet:"回船集合", tStops:"主要地点",
-    iMeet:"集合地点", meet:"[集合地点]", iPay:"付款", payWhere:"船上旅游服务台（出示预约页面）", iPrice:"价格",
+    iMeet:"集合地点", meet:"[集合地点]", iPay:"付款", payWhere:"预约时支付定金，余款在船上旅游服务台支付", iPrice:"价格",
     money:function(v){return "¥"+v.toLocaleString("en-US");}, per:" /人", listP:function(v){return "登船后 ¥"+v;},
     priceLine:function(a,b){return "登船前预约 ¥"+a+" / 登船后购买 ¥"+b+"（提前预约省 ¥"+(b-a)+"）";}, priceOnb:function(b,a){return "船上购买 ¥"+b+"（登船前预约价为 ¥"+a+"）";}, save:function(sv,pct,z){return "省¥"+sv+" · "+z+"折";}, rSave:"已优惠", guests:function(c){return c+" 人";},
-    tips:function(r){return "· 请在船上旅游服务台出示此页面并付款<br>· 下船后请于 [集合地点] 集合 · 回船集合 "+r;},
+    tips:function(r){return "· 本页面为演示版，不会实际扣款<br>· 支付定金后预约确认，余款请在船上旅游服务台支付<br>· 下船后请于 [集合地点] 集合 · 回船集合 "+r;},
     when:{ aft:"下午", preDusk:"傍晚前", dusk:"傍晚", afterSun:"日落后", sunset:"日落时分", night:"入夜", sunset2:"日落" } },
   ko:{ htmlLang:"ko", title:"신나장 테마 투어 패스", back:"뒤로", brand:"신나장도", h1:"인천 기항지<br>테마 투어", sub:function(d){return "투어 "+d+" · 테마 3가지 · 정시 귀선";},
     chip1:"개항장 · 역사", chip2:"신포시장 · 미식", chip3:"월미도 · 바다", fhead:"티켓 예약",
     cruise:"크루즈", cruisePh:"탑승하신 크루즈 이름", pax:"탑승자 번호", paxPh:"승선카드에 적힌 번호", cta1:"티켓 고르기",
-    note:function(p){return "탑승 전 예약 "+p+"% 할인 · 결제는 선내에서 · 정시 귀선";}, noteOnb:"선내 구매 · 결제는 선내에서 · 정시 귀선", preLabel:"탑승 전 예약가", onbLabel:"선내 구매가", h2:"테마 티켓을 고르세요", prev:"이전", next:"다음",
+    note:function(p){return "탑승 전 예약 "+p+"% 할인 · 예약금 결제 · 정시 귀선";}, noteOnb:"선내 구매 · 예약금 결제 · 정시 귀선", preLabel:"탑승 전 예약가", onbLabel:"선내 구매가", h2:"테마 티켓을 고르세요", prev:"이전", next:"다음",
     hint:"아래로 내려 일정과 지도 보기", hIt:"일정", hMap:"테마 지도", mapAlt:"인천 개항장 일대 그림지도",
     mapnote:"그림지도는 위치 관계만 나타냅니다", hInc:"포함 내역", hInfo:"안내",
     fine:"일정과 장소는 기획 단계 안이며 실제 운영에 따라 달라질 수 있습니다 · 일부 이미지는 AI로 생성했습니다",
-    qty:"인원", dec:"인원 줄이기", inc:"인원 늘리기", confirm:"예약 확정 · 선내 결제", doneH:"예약 완료", codeP:"예약번호",
-    rCruise:"크루즈", rTicket:"티켓", rPay:"선내 결제 금액", edit:"예약 수정", ai:"일부 이미지는 AI로 생성",
+    qty:"인원", dec:"인원 줄이기", inc:"인원 늘리기", confirm:"예약 확정 · 예약금 결제", doneH:"예약 완료", codeP:"예약번호",
+    rCruise:"크루즈", rTicket:"티켓", rPay:"총 금액", edit:"예약 수정", ai:"일부 이미지는 AI로 생성",
     pass:"신나장 테마 투어 패스", stub:"신나장<br>테마 투어 패스", tDur:"소요 시간", tRet:"귀선 집합", tStops:"주요 장소",
-    iMeet:"집합 장소", meet:"[집합 장소]", iPay:"결제", payWhere:"선내 투어데스크 (예약 화면 제시)", iPrice:"가격",
+    iMeet:"집합 장소", meet:"[집합 장소]", iPay:"결제", payWhere:"예약할 때 예약금 결제, 잔액은 선내 투어데스크에서 결제", iPrice:"가격",
     money:function(v){return v.toLocaleString("en-US")+"위안";}, per:" /인", listP:function(v){return "탑승 후 "+v+"위안";},
     priceLine:function(a,b){return "탑승 전 예약 "+a+"위안 / 탑승 후 구매 "+b+"위안 (미리 예약 시 "+(b-a)+"위안 할인)";}, priceOnb:function(b,a){return "선내 구매 "+b+"위안 (탑승 전 예약가는 "+a+"위안)";}, save:function(sv,pct){return sv+"위안 할인 ("+pct+"%)";}, rSave:"할인 금액", guests:function(c){return c+"명";},
-    tips:function(r){return "· 선내 투어데스크에서 이 화면을 보여 주고 결제해 주세요<br>· 하선 후 [집합 장소]에서 모입니다 · 귀선 집합 "+r;},
+    tips:function(r){return "· 시연용 페이지로 실제 결제는 이루어지지 않습니다<br>· 예약금을 결제하면 예약이 확정되고, 잔액은 선내 투어데스크에서 결제합니다<br>· 하선 후 [집합 장소]에서 모입니다 · 귀선 집합 "+r;},
     when:{ aft:"오후", preDusk:"해 지기 전", dusk:"해 질 녘", afterSun:"해 진 뒤", sunset:"해 질 무렵", night:"밤", sunset2:"노을" } },
   en:{ htmlLang:"en", title:"Sinnajang Theme Tour Pass", back:"Back", brand:"Sinnajang", h1:"Incheon<br>Shore Excursions", sub:function(d){return "Tour: "+d+" · 3 themes · Back on board on time";},
     chip1:"Open Port · History", chip2:"Sinpo Market · Food", chip3:"Wolmido · Sea view", fhead:"Book a ticket",
     cruise:"Cruise ship", cruisePh:"Name of your cruise ship", pax:"Passenger no.", paxPh:"Number on your boarding card", cta1:"Choose a ticket",
-    note:function(p){return p+"% off when booked before boarding · Pay on board · Back on time";}, noteOnb:"Onboard booking · Pay on board · Back on time", preLabel:"Pre-boarding price", onbLabel:"Onboard price", h2:"Choose your theme ticket", prev:"Previous", next:"Next",
+    note:function(p){return p+"% off when booked before boarding · Pay a deposit · Back on time";}, noteOnb:"Onboard booking · Pay a deposit · Back on time", preLabel:"Pre-boarding price", onbLabel:"Onboard price", h2:"Choose your theme ticket", prev:"Previous", next:"Next",
     hint:"Scroll down for itinerary & map", hIt:"Itinerary", hMap:"Theme map", mapAlt:"Illustrated map of Incheon's old port area",
     mapnote:"Illustration shows approximate locations only", hInc:"What's included", hInfo:"Good to know",
     fine:"Itinerary and stops are at the planning stage and may change · Some images are AI-generated",
-    qty:"Guests", dec:"Fewer guests", inc:"More guests", confirm:"Confirm · Pay on board", doneH:"Booking confirmed", codeP:"Booking no.",
-    rCruise:"Cruise ship", rTicket:"Ticket", rPay:"Pay on board", edit:"Edit booking", ai:"Some images are AI-generated",
+    qty:"Guests", dec:"Fewer guests", inc:"More guests", confirm:"Confirm · Pay a deposit", doneH:"Booking confirmed", codeP:"Booking no.",
+    rCruise:"Cruise ship", rTicket:"Ticket", rPay:"Total price", edit:"Edit booking", ai:"Some images are AI-generated",
     pass:"Sinnajang Theme Tour Pass", stub:"Sinnajang<br>Tour Pass", tDur:"Duration", tRet:"Back to ship", tStops:"Main stops",
-    iMeet:"Meeting point", meet:"[Meeting point]", iPay:"Payment", payWhere:"Onboard tour desk (show this booking)", iPrice:"Price",
+    iMeet:"Meeting point", meet:"[Meeting point]", iPay:"Payment", payWhere:"Deposit when booking, balance at the onboard tour desk", iPrice:"Price",
     money:function(v){return "CNY "+v.toLocaleString("en-US");}, per:" /person", listP:function(v){return "After boarding CNY "+v;},
     priceLine:function(a,b){return "Before boarding CNY "+a+" / after boarding CNY "+b+" (save CNY "+(b-a)+" by booking early)";}, priceOnb:function(b,a){return "Onboard CNY "+b+" (pre-boarding price CNY "+a+")";}, save:function(sv,pct){return "Save CNY "+sv+" ("+pct+"% off)";}, rSave:"You save", guests:function(c){return c+(c===1?" guest":" guests");},
-    tips:function(r){return "· Show this page at the onboard tour desk to pay<br>· Meet at [meeting point] after disembarking · Back to the ship by "+r;},
+    tips:function(r){return "· Demo page: no payment is actually taken<br>· Your booking is confirmed by a deposit; pay the balance at the onboard tour desk<br>· Meet at [meeting point] after disembarking · Back to the ship by "+r;},
     when:{ aft:"Afternoon", preDusk:"Before dusk", dusk:"Dusk", afterSun:"After sunset", sunset:"Sunset", night:"Evening", sunset2:"Sunset" } }
 };
 /* =============================================== */
